@@ -37,7 +37,7 @@ Jeder Ordner unter `services/` enthält **README.md** (Deutsch) und **README.en.
 
 1. OAuth-App im DATEV Developer Portal registrieren (Sandbox empfohlen).
 2. Dort eine **feste, statische Redirect-URI** hinterlegen (darf nicht zur Laufzeit
-   zusammengesetzt oder geändert werden — exakt dieselbe URI muss im SDK-Config stehen).
+   zusammengesetzt oder geändert werden, exakt dieselbe URI muss im SDK-Config stehen).
 3. `.env.example` nach `.env` kopieren und **Platzhalter** durch Ihre Werte ersetzen.
 4. Sprache wählen (Tabelle oben) und das jeweilige README lesen.
 5. Sample: Connect → Clients listen → Disconnect (inkl. `POST /revoke`).
@@ -94,4 +94,4 @@ Wichtige Regeln (DATEV Schnittstellenvorgaben Cloud Integration):
 
 MIT — siehe [LICENSE](LICENSE).
 
-DATEV® ist eine Marke der DATEV eG. Dieses SDK ist ##keine offizielle DATEV-Software.
+DATEV® ist eine Marke der DATEV eG. Dieses SDK ist **keine offizielle DATEV Software**.
