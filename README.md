@@ -6,7 +6,7 @@ OpenID Connect mit PKCE, Token-Revoke, UserInfo, Rechtecheck und typische
 API-Aufrufe — ohne Bezug zu einer bestimmten Geschäftssoftware oder Plattform.
 
 > **Nur Platzhalter in diesem Repo.** Client-ID, Client-Secret und Redirect-URI
-> trägt jeder Entwickler selbst ein — so wie sie im **DATEV Developer Portal**
+> trägt jeder Entwickler selbst ein, so wie sie im **DATEV Developer Portal**
 > für seine App-Registrierung hinterlegt sind. Keine echten Secrets committen.
 
 ## Sprachen
@@ -94,4 +94,4 @@ Wichtige Regeln (DATEV Schnittstellenvorgaben Cloud Integration):
 
 MIT — siehe [LICENSE](LICENSE).
 
-DATEV® ist eine Marke der DATEV eG. Dieses SDK ist keine offizielle DATEV-Software.
+DATEV® ist eine Marke der DATEV eG. Dieses SDK ist ##keine offizielle DATEV-Software.
