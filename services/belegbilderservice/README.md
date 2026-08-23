@@ -10,7 +10,8 @@ Der **Belegbilderservice** überträgt Belegbilder/Dokumente an DATEV (accountin
 - Mandantenliste
 - Dokument-Upload (synchron, typischerweise `201`)
 
-**Scopes:** `openid`, `profile`, `datev:accounting:clients`, `datev:accounting:documents`
+**Scopes:** `openid`, `profile`, `datev:accounting:clients`, `datev:accounting:documents`  
+Langzeit: Bestand erst nach `list_clients()` / App-Einstellung an das SDK übergeben. Redirect-URI **statisch** (Developer Portal).
 
 ## Nutzung (Python)
 

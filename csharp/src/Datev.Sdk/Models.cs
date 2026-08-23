@@ -46,10 +46,40 @@ public sealed class TokenRecord
 
 public sealed class OAuthClientConfig
 {
+    /// <summary>
+    /// Settings from the DATEV Developer Portal.
+    /// <see cref="RedirectUri"/> MUST be the exact static URI registered in the portal
+    /// — never assemble it at runtime.
+    /// </summary>
     public required string ClientId { get; init; }
     public required string ClientSecret { get; init; }
     public required string RedirectUri { get; init; }
     public EnvironmentKind Environment { get; init; } = EnvironmentKind.Sandbox;
+
+    public void EnsureValid()
+    {
+        RedirectUriRules.ValidateStatic(RedirectUri);
+    }
+}
+
+public static class RedirectUriRules
+{
+    public static void ValidateStatic(string uri)
+    {
+        var u = (uri ?? "").Trim();
+        if (u.Length == 0)
+            throw new ArgumentException("redirect_uri is required and must be static");
+        var ok =
+            u.StartsWith("https://", StringComparison.OrdinalIgnoreCase)
+            || u.StartsWith("http://localhost", StringComparison.OrdinalIgnoreCase)
+            || u.StartsWith("http://127.0.0.1", StringComparison.OrdinalIgnoreCase);
+        if (!ok)
+            throw new ArgumentException(
+                "redirect_uri must be an absolute http(s) URI matching the DATEV Developer Portal registration");
+        if (u.Contains('{') || u.Contains('}') || u.Contains('<') || u.Contains('>') || u.Contains("${"))
+            throw new ArgumentException(
+                "redirect_uri must be static — do not embed templates or dynamic segments");
+    }
 }
 
 public sealed class AuthorizeSession

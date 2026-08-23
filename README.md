@@ -1,11 +1,26 @@
 # DATEV Datenservices SDK
 
-Entwicklerbibliotheken (**Python** und **C#**) für die Anbindung der DATEV-Cloud-Datenservices
-über OAuth 2.0 / OpenID Connect mit PKCE — abgeleitet aus einer produktionsreifen
-Verbindungsstrecke (Authorization Code Flow, Revoke, UserInfo, Rechtecheck, technischer HTTP-Log).
+Eigenständige Entwicklerbibliotheken für Teams, die in **ihrer eigenen Anwendung**
+einen DATEV-Cloud-Datenservice anbinden möchten. Das SDK kapselt OAuth 2.0 /
+OpenID Connect mit PKCE, Token-Revoke, UserInfo, Rechtecheck und typische
+API-Aufrufe — ohne Bezug zu einer bestimmten Geschäftssoftware oder Plattform.
 
-> Keine Evkrino-/Mandanten-UI. Sie bringen eigene OAuth-Client-Credentials mit
-> (DATEV App-Registrierung). Keine Secrets in diesem Repository.
+> **Nur Platzhalter in diesem Repo.** Client-ID, Client-Secret und Redirect-URI
+> trägt jeder Entwickler selbst ein — so wie sie im **DATEV Developer Portal**
+> für seine App-Registrierung hinterlegt sind. Keine echten Secrets committen.
+
+## Sprachen
+
+| Sprache | Ordner | Einstieg |
+|---------|--------|----------|
+| Python | [python/](python/README.md) | `pip install -e ".[dev]"` |
+| C# / .NET | [csharp/](csharp/README.md) | `dotnet test` |
+| Java 17+ | [java/](java/README.md) | `mvn test` |
+| TypeScript / JavaScript | [typescript/](typescript/README.md) | `npm test` |
+| C++17 (+ C-API) | [cpp/](cpp/README.md) | CMake + WinHTTP (Windows) / libcurl |
+
+Damit sind die gängigen Stacks abgedeckt: Backend (Python, Java, C#), Web
+(TypeScript) und native Apps (C++ bzw. C über `datev_c.h`).
 
 ## Enthaltene Datenservices
 
@@ -20,29 +35,47 @@ Jeder Ordner unter `services/` enthält **README.md** (Deutsch) und **README.en.
 
 ## Schnellstart
 
-1. OAuth-App bei DATEV registrieren (Sandbox empfohlen).
-2. `.env.example` nach `.env` kopieren und Client-ID/Secret/Redirect-URI setzen.
-3. Python: siehe `python/README.md` — oder C#: siehe `csharp/README.md`.
-4. Sample: Connect → Clients listen → Disconnect (inkl. `POST /revoke`).
+1. OAuth-App im DATEV Developer Portal registrieren (Sandbox empfohlen).
+2. Dort eine **feste, statische Redirect-URI** hinterlegen (darf nicht zur Laufzeit
+   zusammengesetzt oder geändert werden — exakt dieselbe URI muss im SDK-Config stehen).
+3. `.env.example` nach `.env` kopieren und **Platzhalter** durch Ihre Werte ersetzen.
+4. Sprache wählen (Tabelle oben) und das jeweilige README lesen.
+5. Sample: Connect → Clients listen → Disconnect (inkl. `POST /revoke`).
 
 English overview: [README.en.md](README.en.md)
+
+## Konfiguration (pro Entwickler / Umgebung)
+
+| Variable | Bedeutung |
+|----------|-----------|
+| `DATEV_CLIENT_ID` | Client-ID aus dem Developer Portal |
+| `DATEV_CLIENT_SECRET` | Client-Secret aus dem Developer Portal |
+| `DATEV_REDIRECT_URI` | **Statische** Redirect-URI, identisch zur Portal-Registrierung |
+| `DATEV_ENVIRONMENT` | `sandbox` oder `production` |
+
+**Datenbestand** (`<Beraternummer>-<Mandantennummer>`): gehört dem jeweiligen
+Kunden und ist hier **nicht** bekannt. Ihre Fachanwendung ermittelt ihn z. B. über
+`GET …/clients` nach dem Verbinden oder über eine eigene Einstellung und übergibt
+ihn erst dann an das SDK (z. B. für Langzeit-Token mit `datev:iam:client:…`).
 
 ## Architektur
 
 ```
-App ──► OAuthPkceClient ──► Discovery / Token / Revoke / UserInfo
-  └──► ServiceClient ──► DATEV REST (+ redacted HTTP tech log)
-         └── TokenStore (InMemory | File)
+Ihre App ──► OAuthPkceClient ──► Discovery / Token / Revoke / UserInfo
+         └──► ServiceClient ──► DATEV REST (+ redacted HTTP tech log)
+                └── TokenStore (InMemory | File)
 ```
 
-Gemeinsame Regeln (DATEV Schnittstellenvorgaben Cloud Integration):
+Wichtige Regeln (DATEV Schnittstellenvorgaben Cloud Integration):
 
 - Authorization Code Flow **mit PKCE** (`S256`), frische `state`/`nonce` (≥ 20 Zeichen)
 - `enableWindowsSso=true`
 - Token-Exchange mit **HTTP Basic** (Client-Credentials)
+- **Redirect-URI ist immer statisch** (Config = Portal-Eintrag, nie dynamisch)
 - Refresh-Tokens sind **einmalig** — neues RT speichern, altes nicht wiederverwenden
 - Disconnect: zuerst `POST /revoke` (`token_type_hint=refresh_token`), dann lokal löschen
-- Langzeit-Token: `offline_access` + `datev:iam:client:<Berater>-<Mandant>`; Rechtecheck `GET …/clients/{client-id}`
+- Langzeit-Token erst, wenn der Bestand bekannt ist: `offline_access` +
+  `datev:iam:client:<Bestand>`; danach Rechtecheck `GET …/clients/{client-id}`
 - Status-Ampel: verbunden / läuft bald ab (&lt; 24 h) / getrennt
 - Technischer Log: **kein** Authorization-Header, keine Tokens/Secrets
 - Verbundene Anwendungen: https://apps.datev.de/tokrevui
@@ -51,6 +84,9 @@ Gemeinsame Regeln (DATEV Schnittstellenvorgaben Cloud Integration):
 
 - `python/` — Paket `datev_sdk`
 - `csharp/` — Lösung `Datev.Sdk`
+- `java/` — Maven `de.datev.sdk:datev-sdk`
+- `typescript/` — npm-Paket `datev-sdk`
+- `cpp/` — CMake-Bibliothek + C-Header
 - `docs/` — OAuth- und HTTP-Log-Dokumentation (DE/EN)
 - `services/` — Fach-Readmes pro Datenservice
 

@@ -47,6 +47,14 @@ public class CoreTests
     }
 
     [Fact]
+    public void RedirectUri_MustBeStatic()
+    {
+        RedirectUriRules.ValidateStatic("http://localhost:8765/callback");
+        Assert.Throws<ArgumentException>(() =>
+            RedirectUriRules.ValidateStatic("https://app.example/{tenant}/cb"));
+    }
+
+    [Fact]
     public async Task Disconnect_Deletes_Even_Without_Token()
     {
         var store = new InMemoryTokenStore();

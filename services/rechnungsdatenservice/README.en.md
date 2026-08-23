@@ -10,7 +10,8 @@
 - Client list
 - Create DXSO jobs and poll status (only on user action/schedule — no 24/7 polling)
 
-**Scopes:** `openid`, `profile`, `datev:accounting:clients`, `datev:accounting:dxso-jobs`
+**Scopes:** `openid`, `profile`, `datev:accounting:clients`, `datev:accounting:dxso-jobs`  
+Long-lived: pass Bestand only after `list_clients()` / your app settings. Redirect URI must be **static** (Developer Portal).
 
 ## Usage (Python)
 

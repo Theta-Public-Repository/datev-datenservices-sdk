@@ -11,8 +11,8 @@ Der **Buchungsdatenservice** ist der offizielle DATEV-Cloud-Datenservice für de
 - EXTF-Import (`POST …/extf-files/import`) und Job-Status (`GET …/extf-files/jobs/{id}`)
 - Disconnect inkl. `POST /revoke`
 
-**Scopes:** `openid`, `profile`, `datev:accounting:clients`, `datev:accounting:extf-files`  
-Langzeit zusätzlich: `offline_access`, `datev:iam:client:<Berater>-<Mandant>`
+**Scopes (Kurzzeit):** `openid`, `profile`, `datev:accounting:clients`, `datev:accounting:extf-files`  
+**Langzeit zusätzlich:** `offline_access`, `datev:iam:client:<Berater>-<Mandant>` — der Bestand gehört dem Kunden und ist dem SDK nicht bekannt. Ermitteln Sie ihn in Ihrer Anwendung (z. B. nach `list_clients()` oder über eigene Einstellungen) und übergeben Sie ihn erst dann an `start_authorize(..., token_kind=LONG, bestand=...)`.
 
 ## Nutzung (Python)
 
@@ -32,9 +32,13 @@ await client.ListClientsAsync();
 await client.ImportExtfAsync(clientId, "EXTF_buchungen.csv", bytes);
 ```
 
+Weitere Sprachen mit gleichem Ablauf: [Java](../../java/README.md),
+[TypeScript](../../typescript/README.md), [C++/C](../../cpp/README.md).
+
 ## Hinweise
 
 - Dateiname muss dem Muster `EXTF_*.csv` entsprechen; max. 50 MB.
+- Redirect-URI: **statisch**, identisch zum DATEV Developer Portal.
 - Tokens verwalten: [Verbundene Anwendungen](https://apps.datev.de/tokrevui)
 - Bei API-Fehlern Hilfe-URL aus der DATEV-Antwort anzeigen — niemals „DATEV anrufen“.
 

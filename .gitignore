@@ -15,11 +15,29 @@ obj/
 *.user
 .vs/
 
+# Java / Maven
+java/target/
+*.class
+*.jar
+!**/src/**/*.java
+
+# TypeScript / Node
+typescript/node_modules/
+typescript/dist/
+npm-debug.log*
+
+# C++ / CMake
+cpp/build/
+cpp/out/
+cmake-build-*/
+
 # Secrets / local
 .env
 *.pem
 tokens.json
 .token-store/
+python/examples/.sandbox_oauth_session.json
+**/sandbox_login_smoke_out.txt
 
 # OS / IDE
 .DS_Store

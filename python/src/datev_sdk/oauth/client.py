@@ -36,7 +36,10 @@ def build_scopes(
     scopes = ["openid", "profile", *desc.fach_scopes]
     if token_kind == TokenKind.LONG:
         if not bestand:
-            raise ValueError("bestand (Berater-Mandant) required for long-lived tokens")
+            raise ValueError(
+                "bestand required for long-lived tokens — obtain it from GET /clients "
+                "or your host app settings after the customer is known; it is not a global SDK secret"
+            )
         scopes.extend(["offline_access", f"datev:iam:client:{bestand}"])
     # unique preserve order
     seen: set[str] = set()

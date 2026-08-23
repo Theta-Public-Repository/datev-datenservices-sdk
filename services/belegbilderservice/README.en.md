@@ -10,7 +10,8 @@
 - Client list
 - Document upload (synchronous, typically `201`)
 
-**Scopes:** `openid`, `profile`, `datev:accounting:clients`, `datev:accounting:documents`
+**Scopes:** `openid`, `profile`, `datev:accounting:clients`, `datev:accounting:documents`  
+Long-lived: pass Bestand only after `list_clients()` / your app settings. Redirect URI must be **static** (Developer Portal).
 
 ## Usage (Python)
 

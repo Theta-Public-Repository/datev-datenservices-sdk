@@ -39,6 +39,7 @@ public sealed class OAuthPkceClient : IDisposable
 
     public OAuthPkceClient(OAuthClientConfig config, ITokenStore store, HttpClient? http = null)
     {
+        config.EnsureValid();
         _config = config;
         _store = store;
         _ownsHttp = http is null;
@@ -54,7 +55,8 @@ public sealed class OAuthPkceClient : IDisposable
         if (kind == TokenKind.Long)
         {
             if (string.IsNullOrWhiteSpace(bestand))
-                throw new ArgumentException("bestand required for long tokens");
+                throw new ArgumentException(
+                    "bestand required for long-lived tokens — obtain it from GET /clients or your host app settings after the customer is known");
             scopes.Add("offline_access");
             scopes.Add($"datev:iam:client:{bestand}");
         }

@@ -1,4 +1,4 @@
-"""Interactive connect sample — requires DATEV sandbox credentials in env."""
+"""Interactive connect sample — placeholders via env (DATEV Developer Portal)."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from threading import Thread
 from urllib.parse import parse_qs, urlparse
 
-from datev_sdk.catalog import PLATFORM_HOSTS, TOKREVUI_URL
+from datev_sdk.catalog import TOKREVUI_URL
 from datev_sdk.models import Environment, OAuthClientConfig, TokenKind
 from datev_sdk.oauth import InMemoryTokenStore, OAuthPkceClient
 from datev_sdk.services import BuchungsdatenserviceClient
@@ -32,13 +32,13 @@ class _Handler(BaseHTTPRequestHandler):
 
 
 async def main() -> None:
+    # Fill from DATEV Developer Portal — never commit real values.
     client_id = os.environ["DATEV_CLIENT_ID"]
     client_secret = os.environ["DATEV_CLIENT_SECRET"]
-    redirect = os.environ.get("DATEV_REDIRECT_URI", "http://localhost:8765/callback")
+    # Static redirect URI — must match the portal registration exactly.
+    redirect = os.environ["DATEV_REDIRECT_URI"]
     env = Environment(os.environ.get("DATEV_ENVIRONMENT", "sandbox"))
     service = os.environ.get("DATEV_SERVICE", "buchungsdatenservice")
-    kind = TokenKind(os.environ.get("DATEV_TOKEN_KIND", "short"))
-    bestand = os.environ.get("DATEV_BESTAND") or None
 
     config = OAuthClientConfig(
         client_id=client_id,
@@ -47,7 +47,9 @@ async def main() -> None:
         environment=env,
     )
     oauth = OAuthPkceClient(config, InMemoryTokenStore())
-    url, _session = await oauth.start_authorize(service, token_kind=kind, bestand=bestand)  # type: ignore[arg-type]
+    # Short-lived token first. Bestand is unknown here — list clients after connect
+    # (or read from your own app settings) before requesting a long-lived token.
+    url, _session = await oauth.start_authorize(service, token_kind=TokenKind.SHORT)  # type: ignore[arg-type]
     print("Open in browser:\n", url)
     print("Manage tokens at:", TOKREVUI_URL)
 
@@ -59,11 +61,7 @@ async def main() -> None:
         await asyncio.sleep(0.2)
 
     record = await oauth.complete_callback(_Handler.code, _Handler.state or "")
-    if kind == TokenKind.LONG and bestand:
-        clients_base = PLATFORM_HOSTS[env]["clients"]
-        record = await oauth.confirm_access_rights(service, bestand, clients_base_url=clients_base)  # type: ignore[arg-type]
-    else:
-        record = await oauth.mark_short_connected(service)  # type: ignore[arg-type]
+    record = await oauth.mark_short_connected(service)  # type: ignore[arg-type]
 
     print("Status:", record.status.value)
     print("Valid until:", format_berlin(record.refresh_expires_at), humanize_remaining(record.refresh_expires_at))
@@ -71,7 +69,11 @@ async def main() -> None:
 
     svc = BuchungsdatenserviceClient(record, client_id)
     clients = await svc.list_clients()
-    print("Clients:", len(clients))
+    print("Clients returned:", len(clients))
+    print(
+        "Pick a Bestand in your host app (from this list or settings), "
+        "then re-authorize with TokenKind.LONG + bestand if you need offline_access."
+    )
 
     result = await oauth.disconnect(service)  # type: ignore[arg-type]
     print("Disconnect:", result)

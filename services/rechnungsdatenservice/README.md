@@ -10,7 +10,8 @@ Der **Rechnungsdatenservice 1.0** steuert DXSO-Jobs (Belege online / Kassenbuch 
 - Mandantenliste
 - DXSO-Job anlegen und Status abfragen (Polling nur bei Nutzeraktion/Schedule — kein 24/7-Dauerpolling)
 
-**Scopes:** `openid`, `profile`, `datev:accounting:clients`, `datev:accounting:dxso-jobs`
+**Scopes:** `openid`, `profile`, `datev:accounting:clients`, `datev:accounting:dxso-jobs`  
+Langzeit: Bestand erst nach `list_clients()` / App-Einstellung an das SDK übergeben. Redirect-URI **statisch** (Developer Portal).
 
 ## Nutzung (Python)
 

@@ -56,3 +56,20 @@ def test_humanize():
     now = datetime(2026, 1, 1, tzinfo=timezone.utc)
     later = now + timedelta(hours=6, minutes=12)
     assert "6 h" in humanize_remaining(later, now=now)
+
+
+def test_redirect_uri_must_be_static():
+    import pytest
+    from datev_sdk.models import OAuthClientConfig
+
+    OAuthClientConfig(
+        client_id="id",
+        client_secret="s",
+        redirect_uri="http://localhost:8765/callback",
+    )
+    with pytest.raises(ValueError, match="static"):
+        OAuthClientConfig(
+            client_id="id",
+            client_secret="s",
+            redirect_uri="https://app.example/{tenant}/cb",
+        )

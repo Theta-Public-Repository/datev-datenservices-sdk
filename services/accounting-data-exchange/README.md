@@ -10,7 +10,8 @@
 - Mandantenliste
 - Export-Job starten und Status abfragen
 
-**Scopes:** `openid`, `profile`, `datev:accounting:clients`, `datev:accounting:exchange`
+**Scopes:** `openid`, `profile`, `datev:accounting:clients`, `datev:accounting:exchange`  
+Langzeit: Bestand erst nach `list_clients()` / App-Einstellung an das SDK übergeben. Redirect-URI **statisch** (Developer Portal).
 
 ## Nutzung (Python)
 

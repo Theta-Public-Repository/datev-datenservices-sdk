@@ -50,10 +50,38 @@ class TokenRecord(BaseModel):
 
 
 class OAuthClientConfig(BaseModel):
+    """
+    OAuth client settings from the DATEV Developer Portal.
+
+    ``redirect_uri`` MUST be a static absolute URI identical to the portal
+    registration. Never construct it dynamically at runtime.
+    """
+
     client_id: str
     client_secret: str
     redirect_uri: str
     environment: Environment = Environment.SANDBOX
+
+    def model_post_init(self, __context: object) -> None:  # pydantic v2
+        validate_static_redirect_uri(self.redirect_uri)
+
+
+def validate_static_redirect_uri(uri: str) -> None:
+    """Reject empty, relative, or obviously dynamic redirect URIs."""
+    u = (uri or "").strip()
+    if not u:
+        raise ValueError("redirect_uri is required and must be static")
+    if not (u.startswith("https://") or u.startswith("http://localhost") or u.startswith("http://127.0.0.1")):
+        raise ValueError(
+            "redirect_uri must be an absolute http(s) URI; "
+            "use exactly the static value registered in the DATEV Developer Portal"
+        )
+    # Disallow placeholder patterns that look like runtime templates
+    for bad in ("{", "}", "<", ">", "${", "{{"):
+        if bad in u:
+            raise ValueError(
+                "redirect_uri must be static — do not embed templates or dynamic segments"
+            )
 
 
 class AuthorizeSession(BaseModel):

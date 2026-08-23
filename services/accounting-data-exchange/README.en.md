@@ -10,7 +10,8 @@
 - Client list
 - Start export jobs and poll status
 
-**Scopes:** `openid`, `profile`, `datev:accounting:clients`, `datev:accounting:exchange`
+**Scopes:** `openid`, `profile`, `datev:accounting:clients`, `datev:accounting:exchange`  
+Long-lived: pass Bestand only after `list_clients()` / your app settings. Redirect URI must be **static** (Developer Portal).
 
 ## Usage (Python)
 

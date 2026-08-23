@@ -69,7 +69,7 @@ async def test_disconnect_deletes_even_if_revoke_fails():
         )
     )
     oauth = OAuthPkceClient(
-        OAuthClientConfig(client_id="id", client_secret="s", redirect_uri="http://x"),
+        OAuthClientConfig(client_id="id", client_secret="s", redirect_uri="http://localhost/cb"),
         store,
     )
     disc = DiscoveryDocument(
