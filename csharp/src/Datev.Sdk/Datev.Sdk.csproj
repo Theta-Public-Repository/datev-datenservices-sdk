@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Datev.Sdk</RootNamespace>
+    <AssemblyName>Datev.Sdk</AssemblyName>
+    <Version>0.1.0</Version>
+    <Description>DATEV cloud data services SDK (OAuth PKCE + API clients)</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+  </PropertyGroup>
+</Project>
